@@ -11,13 +11,14 @@ import './Header.css'
 export default function Header({ settings, services }) {
   const links = [
     { to: '/estoque', label: 'Estoque' },
-    { to: '/servicos/troca-e-catira', label: 'Serviços', menu: true },
+    { to: '/#servicos', label: 'Serviços', menu: true },
     { to: '/vendidos', label: 'Vendidos!' },
     { to: '/#edinho', label: 'O Edinho' },
     { to: '/#como-funciona', label: 'Como funciona' },
     { to: '#contato', label: 'Contato' },
   ]
   const [open, setOpen] = useState(false)
+  const [servicesOpen, setServicesOpen] = useState(true)
   const close = useCallback(() => setOpen(false), [])
   const { scrolled, hidden } = useScrollHeader()
   const { path } = useRouter()
@@ -42,7 +43,7 @@ export default function Header({ settings, services }) {
                   <Link
                     to={link.to}
                     className="header__link"
-                    aria-current={path === link.to || (link.to !== '/' && path.startsWith(link.to) && !link.to.includes('#')) ? 'page' : undefined}
+                    aria-current={(link.menu && path.startsWith('/servicos')) || path === link.to || (link.to !== '/' && path.startsWith(link.to) && !link.to.includes('#')) ? 'page' : undefined}
                   >
                     {link.label}
                   </Link>
@@ -96,24 +97,51 @@ export default function Header({ settings, services }) {
         <button type="button" className="drawer__overlay" tabIndex={-1} aria-label="Fechar menu" onClick={close} />
         <nav id="menu-mobile" className="drawer__panel" aria-label="Menu">
           <ol className="drawer__list">
-            {[{ to: '/', label: 'Início' }, ...links].map((link, i) => (
-              <li key={link.label} style={{ '--i': i }}>
-                <Link to={link.to} className="drawer__link display" onClick={close}>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+            {[{ to: '/', label: 'Início' }, ...links].map((link, i) =>
+              link.menu ? (
+                <li key={link.label} style={{ '--i': i }} className="drawer__group">
+                  <button
+                    type="button"
+                    className="drawer__link drawer__toggle display"
+                    aria-expanded={servicesOpen}
+                    aria-controls="drawer-servicos"
+                    onClick={() => setServicesOpen((v) => !v)}
+                  >
+                    {link.label}
+                    <span className="drawer__count num">{services.length}</span>
+                    <span className="drawer__chev" aria-hidden="true" />
+                  </button>
+                  <ul id="drawer-servicos" className="drawer__services" hidden={!servicesOpen}>
+                    {services.map((s) => (
+                      <li key={s.slug}>
+                        <Link
+                          to={`/servicos/${s.slug}`}
+                          onClick={close}
+                          className="drawer__service"
+                          aria-current={path.startsWith(`/servicos/${s.slug}`) ? 'page' : undefined}
+                        >
+                          <span className="drawer__service-icon">
+                            <Icon name={s.icon} />
+                          </span>
+                          <span>
+                            <strong>{s.title}</strong>
+                            <small>{s.tagline}</small>
+                          </span>
+                          <span aria-hidden="true">→</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ) : (
+                <li key={link.label} style={{ '--i': i }}>
+                  <Link to={link.to} className="drawer__link display" onClick={close}>
+                    {link.label}
+                  </Link>
+                </li>
+              ),
+            )}
           </ol>
-          <p className="drawer__label">Serviços</p>
-          <ul className="drawer__services">
-            {services.map((s) => (
-              <li key={s.slug}>
-                <Link to={`/servicos/${s.slug}`} onClick={close} className="chip">
-                  {s.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
           <div className="drawer__actions">
             <Link to="/negociacao" className="btn btn--accent btn--block" onClick={close}>
               Minha negociação

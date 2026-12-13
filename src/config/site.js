@@ -23,9 +23,9 @@ export const siteConfig = {
   description: 'Compra, venda e troca de veículos. Seu usado vale na troca e a gente calcula a volta na hora.',
   foundedYear: 2012, // PLACEHOLDER: ano de abertura (usado em "anos de mercado")
 
-  // ---------- Contato (PLACEHOLDERS: dados fictícios) ----------
-  whatsapp: '5500900000000', // só números: 55 + DDD + número
-  phoneDisplay: '(00) 90000-0000',
+  // ---------- Contato ----------
+  whatsapp: '5534920009882', // só números: 55 + DDD + número (provisório)
+  phoneDisplay: '(34) 92000-9882',
   email: 'contato@edinhomotors.com.br',
   address: {
     street: 'Av. Exemplo, 1000 — Centro',

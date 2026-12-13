@@ -106,6 +106,8 @@ export function matchRoute(path) {
   if (clean === '/vendidos') return { name: 'sold' }
   const story = /^\/vendidos\/([\w-]+)$/.exec(clean)
   if (story) return { name: 'story', slug: story[1] }
+  const serviceDeal = /^\/servicos\/([\w-]+)\/negociacao$/.exec(clean)
+  if (serviceDeal) return { name: 'service-deal', slug: serviceDeal[1] }
   const service = /^\/servicos\/([\w-]+)$/.exec(clean)
   if (service) return { name: 'service', slug: service[1] }
   return { name: 'not-found' }

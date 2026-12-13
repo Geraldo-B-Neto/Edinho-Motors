@@ -1,10 +1,46 @@
+/* ---------- Serviços: atalho logo abaixo dos números ---------- */
 .services {
-  background: var(--cream);
+  padding-block: var(--space-6);
+  border-bottom: var(--hair) solid var(--line);
 }
 
-.services__grid {
-  display: grid;
+.services__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
   gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.services__head .meta {
+  color: var(--ink);
+}
+
+.services__hint {
+  color: var(--muted) !important;
+}
+
+/* celular: faixa horizontal com encaixe */
+.services__list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(220px, 72%);
+  gap: var(--space-3);
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  padding-bottom: var(--space-2);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+
+.services__list::-webkit-scrollbar {
+  display: none;
+}
+
+.services__item {
+  scroll-snap-align: start;
 }
 
 .services__tile {
@@ -13,111 +49,96 @@
   align-content: start;
   gap: var(--space-2);
   height: 100%;
-  padding: var(--space-6) var(--space-5);
-  border: var(--hair) solid rgba(17, 17, 17, 0.08);
+  padding: var(--space-4);
+  border: var(--hair) solid var(--line-strong);
   border-radius: var(--radius);
   background: var(--surface);
-  transition: border-color var(--dur-base), box-shadow var(--dur-base);
+  transition: border-color var(--dur-base), background-color var(--dur-base);
 }
 
 .services__tile:hover {
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow-lg);
+  border-color: var(--ink);
+}
+
+.services__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
 }
 
 .services__icon {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: var(--space-3);
+  width: 40px;
+  height: 40px;
   border: var(--hair) solid var(--line-strong);
   border-radius: 50%;
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .services__icon .icon {
-  width: 22px;
-  height: 22px;
-  stroke-width: 1.5;
+  width: 20px;
+  height: 20px;
 }
 
 .services__num {
-  position: absolute;
-  top: var(--space-6);
-  right: var(--space-5);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   color: var(--muted);
 }
 
 .services__name {
+  font-family: var(--font-display);
   font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-title);
 }
 
 .services__tagline {
-  color: var(--muted);
+  padding-right: var(--space-5);
   font-size: var(--fs-sm);
+  color: var(--muted);
 }
 
-.services__tile .link-arrow {
-  margin-top: var(--space-4);
+.services__go {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  font-size: var(--fs-lg);
+  transition: translate var(--dur-base) var(--ease-out);
 }
 
-/* Destaque: troca/catira */
-.services__item.is-main .services__tile {
-  border-color: transparent;
-  background: var(--ink);
-  color: var(--on-dark);
-}
-
-.services__item.is-main .services__icon {
-  border-color: var(--line-dark);
-  color: var(--on-dark);
-}
-
-.services__item.is-main .services__tagline,
-.services__item.is-main .services__num {
-  color: var(--on-dark-muted);
-}
-
-.services__item.is-main .link-arrow {
-  color: var(--on-dark);
-}
-
-.services__item.is-main .link-arrow::before {
-  border-color: var(--line-dark);
-}
-
-@media (min-width: 640px) {
-  .services__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .services__item.is-main {
-    grid-column: span 2;
-  }
+.services__tile:hover .services__go {
+  translate: 4px 0;
 }
 
 @media (min-width: 1024px) {
-  .services__grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-4);
+  .services__hint {
+    display: none;
   }
 
-  .services__item.is-main {
-    grid-column: auto;
-    grid-row: span 2;
+  .services__list {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+    border-top: var(--hair) solid var(--line);
   }
 
-  .services__item.is-main .services__tile {
-    align-content: end;
+  .services__item + .services__item .services__tile {
+    border-left: var(--hair) solid var(--line);
   }
 
-  .services__item.is-main .services__name {
-    font-size: var(--fs-2xl);
+  .services__tile {
+    padding: var(--space-5) var(--space-5) var(--space-6);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
   }
 
-  .services__item.is-main .services__tagline {
-    font-size: var(--fs-md);
+  .services__tile:hover {
+    background: var(--surface);
   }
 }

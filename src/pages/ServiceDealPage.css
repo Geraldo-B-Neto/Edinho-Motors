@@ -1,0 +1,69 @@
+/* Negociação por serviço: reaproveita .neg / .deal e ajusta o extrato lateral */
+.sdeal .crumbs {
+  margin-bottom: var(--space-2);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.sdeal .crumbs a:hover {
+  color: var(--ink);
+}
+
+.sdeal .neg-block .field + .field,
+.sdeal .neg-block fieldset.field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sdeal .neg-block fieldset legend {
+  margin-bottom: var(--space-2);
+}
+
+.sdeal-ledger {
+  gap: var(--space-5);
+  box-shadow: none;
+}
+
+.sdeal-ledger .neg-summary__title {
+  margin-top: calc(var(--space-4) * -1);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-headline);
+  letter-spacing: var(--tracking-title);
+}
+
+/* nomes da FIPE são longos: deixa quebrar no extrato */
+.sdeal-ledger .deal__lines dd {
+  max-width: 60%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.sdeal-ledger .deal__value {
+  font-size: clamp(2rem, 1.4rem + 1.8vw, 3rem);
+}
+
+.sdeal-ledger .deal__result.is-pending .deal__value {
+  font-size: var(--fs-md);
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.sdeal-form {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: var(--hair) solid var(--line-strong);
+}
+
+.sdeal-form__send {
+  justify-content: center;
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+.sdeal-form .field__hint a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

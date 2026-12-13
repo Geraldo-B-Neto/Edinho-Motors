@@ -32,7 +32,7 @@ function useList(loader, deps, enabled) {
  * Ao escolher o ano, busca o valor FIPE e mostra a faixa de troca (ex.: 75%–85%).
  * Se a API falhar ou o modelo não existir, o cliente preenche à mão.
  */
-export default function FipeLookup({ trade, onChange, tradeConfig }) {
+export default function FipeLookup({ trade, onChange, tradeConfig, rangeLabel = 'Referência na troca' }) {
   const id = useId()
   const ids = trade.fipeIds ?? {}
   const [manual, setManual] = useState(Boolean(trade.brand && !trade.fipe))
@@ -166,7 +166,7 @@ export default function FipeLookup({ trade, onChange, tradeConfig }) {
           {range && tradeConfig.showFipeRange && (
             <div className="fipe__range">
               <span>
-                Referência na troca ({Math.round(tradeConfig.fipeMinPct * 100)}% a {Math.round(tradeConfig.fipeMaxPct * 100)}% da FIPE)
+                {rangeLabel} ({Math.round(tradeConfig.fipeMinPct * 100)}% a {Math.round(tradeConfig.fipeMaxPct * 100)}% da FIPE)
               </span>
               <strong className="num">
                 {brl(range.min)} a {brl(range.max)}

@@ -1,30 +1,39 @@
 import Icon from '../Icon.jsx'
-import SplitText from '../motion/SplitText.jsx'
 import Reveal from '../motion/Reveal.jsx'
 import { Link } from '../../lib/router.jsx'
 import './ServicesGrid.css'
 
+/*
+ * Atalho para os serviços, logo no começo da home.
+ * No celular vira uma faixa que desliza para o lado; no desktop, colunas com traço fino.
+ */
 export default function ServicesGrid({ services }) {
   return (
-    <section id="servicos" className="services section" aria-labelledby="services-title">
+    <section id="servicos" className="services" aria-labelledby="services-title">
       <div className="container">
-        <header className="sec-head">
-          <Reveal as="p" className="eyebrow" variant="fade">
-            Serviços
-          </Reveal>
-          <SplitText as="h2" id="services-title" className="sec-head__title display" text="Mais que vender carro: resolver o negócio." />
+        <header className="services__head">
+          <h2 id="services-title" className="meta">
+            Serviços · o que você precisa hoje?
+          </h2>
+          <span className="services__hint meta" aria-hidden="true">
+            Deslize →
+          </span>
         </header>
-        <ul className="services__grid">
+        <ul className="services__list">
           {services.map((s, i) => (
-            <Reveal as="li" key={s.slug} className={`services__item ${i === 0 ? 'is-main' : ''}`} delay={i * 0.06}>
+            <Reveal as="li" key={s.slug} className="services__item" delay={i * 0.05}>
               <Link to={`/servicos/${s.slug}`} className="services__tile">
-                <span className="services__icon">
-                  <Icon name={s.icon} />
+                <span className="services__top">
+                  <span className="services__icon">
+                    <Icon name={s.icon} />
+                  </span>
+                  <span className="services__num num">{String(i + 1).padStart(2, '0')}</span>
                 </span>
-                <span className="services__num num">{String(i + 1).padStart(2, '0')}</span>
-                <strong className="services__name display">{s.title}</strong>
+                <strong className="services__name">{s.title}</strong>
                 <span className="services__tagline">{s.tagline}</span>
-                <span className="link-arrow">Ver como funciona</span>
+                <span className="services__go" aria-hidden="true">
+                  →
+                </span>
               </Link>
             </Reveal>
           ))}

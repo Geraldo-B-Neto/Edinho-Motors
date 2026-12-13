@@ -107,7 +107,7 @@ export const fallbackServices = [
       },
     ],
     steps: [
-      { title: 'Simule', text: 'Use o simulador na página do veículo.' },
+      { title: 'Simule', text: 'Monte entrada e prazo no simulador do site.' },
       { title: 'Ficha', text: 'Nome, CPF e renda: enviamos aos bancos.' },
       { title: 'Aprovação', text: 'Comparamos as respostas e trazemos a melhor.' },
       { title: 'Retirada', text: 'Assinatura do contrato e chave na mão.' },

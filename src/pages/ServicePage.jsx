@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import Icon from '../components/Icon.jsx'
 import ServiceFaq from '../components/service/ServiceFaq.jsx'
 import CtaBanner from '../components/CtaBanner.jsx'
@@ -6,7 +6,11 @@ import SplitText from '../components/motion/SplitText.jsx'
 import Reveal from '../components/motion/Reveal.jsx'
 import NotFound from './NotFound.jsx'
 import { Link } from '../lib/router.jsx'
+import { whatsappLink } from '../config/site.js'
 import './ServicePage.css'
+
+// Serviços com tela de negociação própria (/servicos/<slug>/negociacao).
+const DEAL_PAGES = ['compramos-seu-carro', 'consignacao', 'financiamento']
 
 export default function ServicePage({ slug, content }) {
   const { services, settings } = content
@@ -16,6 +20,16 @@ export default function ServicePage({ slug, content }) {
   useEffect(() => {
     if (service) document.title = `${service.title} | ${settings.siteName}`
   }, [service, settings.siteName])
+
+  // No celular a faixa de serviços desliza: mostra o serviço atual centralizado.
+  const tabsRef = useRef(null)
+  useEffect(() => {
+    const list = tabsRef.current
+    const current = list?.querySelector('[aria-current="page"]')?.parentElement
+    if (list && current && list.scrollWidth > list.clientWidth) {
+      list.scrollLeft = current.offsetLeft - (list.clientWidth - current.offsetWidth) / 2
+    }
+  }, [slug])
 
   if (!service) return <NotFound />
   const next = services[(index + 1) % services.length]
@@ -35,6 +49,18 @@ export default function ServicePage({ slug, content }) {
               <li aria-current="page">{service.title}</li>
             </ol>
           </Reveal>
+          <nav className="svc-tabs" aria-label="Outros serviços">
+            <ul ref={tabsRef}>
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link to={`/servicos/${s.slug}`} className="svc-tabs__link" aria-current={s.slug === service.slug ? 'page' : undefined}>
+                    <Icon name={s.icon} />
+                    {s.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <div className="svc-hero__grid">
             <div>
               <Reveal className="svc-hero__icon" variant="fade">
@@ -50,9 +76,20 @@ export default function ServicePage({ slug, content }) {
                 {service.intro}
               </Reveal>
               <Reveal className="svc-hero__actions" delay={0.4}>
-                <Link to="/negociacao" className="btn btn--accent">
-                  Começar minha negociação
-                </Link>
+                {DEAL_PAGES.includes(service.slug) || service.slug === 'troca-e-catira' ? (
+                  <Link to={DEAL_PAGES.includes(service.slug) ? `/servicos/${service.slug}/negociacao` : '/negociacao'} className="btn btn--accent">
+                    Começar minha negociação
+                  </Link>
+                ) : (
+                  <a
+                    href={whatsappLink(`Fala, Edinho! Quero saber mais sobre ${service.title.toLowerCase()}.`, settings.whatsapp)}
+                    className="btn btn--accent"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Chamar no zap
+                  </a>
+                )}
                 <a href="#modalidades" className="btn btn--ghost">
                   Ver modalidades
                 </a>

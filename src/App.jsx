@@ -15,6 +15,7 @@ const NegotiationPage = lazy(() => import('./pages/NegotiationPage.jsx'))
 const SoldPage = lazy(() => import('./pages/SoldPage.jsx'))
 const SoldStoryPage = lazy(() => import('./pages/SoldStoryPage.jsx'))
 const ServicePage = lazy(() => import('./pages/ServicePage.jsx'))
+const ServiceDealPage = lazy(() => import('./pages/ServiceDealPage.jsx'))
 
 function Routes({ content }) {
   const { path } = useRouter()
@@ -26,6 +27,7 @@ function Routes({ content }) {
   if (route.name === 'negotiation') return <NegotiationPage step={route.step} content={content} />
   if (route.name === 'sold') return <SoldPage content={content} />
   if (route.name === 'story') return <SoldStoryPage slug={route.slug} content={content} />
+  if (route.name === 'service-deal') return <ServiceDealPage slug={route.slug} content={content} />
   if (route.name === 'service') return <ServicePage slug={route.slug} content={content} />
   return <NotFound />
 }
