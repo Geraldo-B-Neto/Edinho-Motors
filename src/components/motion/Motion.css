@@ -1,0 +1,51 @@
+/* ---------- Text split ---------- */
+.split__w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* folga para acentos (Ç, Ã) e descendentes não serem cortados pela máscara */
+  padding-block: 0.2em;
+  margin-block: -0.2em;
+}
+
+.split__c {
+  display: inline-block;
+  translate: 0 115%;
+  rotate: 4deg;
+  transition:
+    translate 0.95s var(--ease-out),
+    rotate 0.95s var(--ease-out);
+  transition-delay: calc(var(--d, 0s) + var(--i, 0) * var(--stagger, 0.05s));
+  will-change: translate;
+}
+
+.split.is-in .split__c {
+  translate: 0 0;
+  rotate: 0deg;
+}
+
+/* ---------- Reveal ---------- */
+.reveal {
+  transition:
+    opacity 0.9s var(--ease-out),
+    translate 0.9s var(--ease-out);
+  transition-delay: var(--d, 0s);
+}
+
+.reveal--up {
+  opacity: 0;
+  translate: 0 28px;
+}
+
+.reveal--fade {
+  opacity: 0;
+}
+
+.reveal.is-in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.count-up {
+  font-variant-numeric: tabular-nums;
+}

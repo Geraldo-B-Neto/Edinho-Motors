@@ -1,0 +1,203 @@
+.stock {
+  padding-top: var(--space-5);
+}
+
+.stock__head {
+  display: grid;
+  gap: var(--space-3);
+  margin-block: var(--space-5);
+}
+
+.stock__title {
+  font-size: var(--fs-3xl);
+  font-weight: 600;
+}
+
+.stock__intro {
+  max-width: 46ch;
+  color: var(--muted);
+}
+
+.stock__chips {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.stock__chips::-webkit-scrollbar {
+  display: none;
+}
+
+.stock__layout {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* ---------- Filtros (painel lateral no celular) ---------- */
+.stock__filters {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--gutter) var(--space-7);
+  overflow-y: auto;
+  background: var(--surface);
+  translate: 0 100%;
+  visibility: hidden;
+  transition: translate 0.45s var(--ease-out), visibility 0s linear 0.45s;
+}
+
+.stock__filters.is-open {
+  translate: 0 0;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.stock__filters-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stock__filters-head .display {
+  font-size: var(--fs-lg);
+}
+
+.stock__close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.stock__search {
+  position: relative;
+}
+
+.stock__search .icon {
+  position: absolute;
+  left: var(--space-4);
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  translate: 0 -50%;
+  color: var(--muted);
+}
+
+.stock__search .input {
+  padding-left: 2.75rem;
+}
+
+.stock__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stock__toggle input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary);
+}
+
+/* ---------- Resultados ---------- */
+.stock__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.stock__open {
+  min-height: 46px;
+}
+
+.stock__count {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.stock__sort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.stock__sort .select {
+  min-height: 46px;
+  width: auto;
+  font-size: var(--fs-sm);
+}
+
+.stock__empty {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  padding: var(--space-7) var(--space-5);
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+}
+
+.stock__empty .display {
+  font-size: var(--fs-xl);
+}
+
+.stock__empty p:not(.display) {
+  max-width: 50ch;
+  color: var(--muted);
+}
+
+.stock__empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (min-width: 1024px) {
+  .stock__head {
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    gap: var(--space-7);
+  }
+
+  .stock__layout {
+    grid-template-columns: 280px 1fr;
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .stock__filters {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-4));
+    z-index: auto;
+    padding: var(--space-5);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    translate: none;
+    visibility: visible;
+    max-height: calc(100svh - var(--header-h) - var(--space-6));
+  }
+
+  .stock__close,
+  .stock__apply,
+  .stock__open {
+    display: none;
+  }
+
+  .stock__results .v-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

@@ -1,0 +1,135 @@
+.footer {
+  padding-top: var(--space-8);
+  background: var(--ink);
+  color: var(--on-dark);
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-7) var(--space-5);
+  padding-top: var(--space-6);
+  border-top: var(--hair) solid var(--line-dark);
+}
+
+.footer__brand {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.footer__brand .logo-svg {
+  width: 170px;
+}
+
+.footer__slogan {
+  max-width: 26ch;
+  color: var(--on-dark-muted);
+}
+
+.footer__handle {
+  font-size: var(--fs-sm);
+  color: var(--on-dark);
+  border-bottom: var(--hair) solid var(--line-dark);
+  padding-bottom: 2px;
+}
+
+.footer__handle:hover {
+  border-color: var(--on-dark);
+}
+
+.footer__title {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
+}
+
+.footer__col ul {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+}
+
+.footer__col a {
+  color: var(--on-dark);
+  transition: color var(--dur-fast);
+}
+
+.footer__col a:hover {
+  color: var(--on-dark-muted);
+}
+
+.footer__col:last-child {
+  grid-column: 1 / -1;
+}
+
+.footer__contact li {
+  display: flex;
+  gap: var(--space-3);
+  color: var(--on-dark-muted);
+}
+
+.footer__contact .icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 4px;
+  color: var(--on-dark-muted);
+}
+
+.footer__social {
+  display: flex !important;
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
+}
+
+.footer__social .chip {
+  border-color: var(--line-dark);
+  color: var(--on-dark);
+}
+
+.footer__social .chip:hover {
+  border-color: var(--on-dark);
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+  padding-block: var(--space-5) var(--space-6);
+  border-top: var(--hair) solid var(--line-dark);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
+}
+
+.footer__top:hover {
+  color: var(--on-dark);
+}
+
+@media (min-width: 900px) {
+  .footer__grid {
+    grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+  }
+
+  .footer__brand,
+  .footer__col:last-child {
+    grid-column: auto;
+  }
+}
+
+/* espaço para o botão flutuante do WhatsApp não cobrir o rodapé */
+@media (max-width: 639px) {
+  .footer__bottom {
+    padding-bottom: calc(var(--space-6) + 64px);
+  }
+}

@@ -1,0 +1,51 @@
+.testi__grid {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.testi__main {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: var(--hair) solid var(--line-strong);
+}
+
+.testi__quote {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.testi__author {
+  font-size: var(--fs-sm);
+}
+
+.testi__author span,
+.testi__who {
+  color: var(--muted);
+}
+
+.testi__list {
+  border-top: var(--hair) solid var(--line-strong);
+}
+
+.testi__list > li {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-5);
+  border-bottom: var(--hair) solid var(--line);
+  font-size: var(--fs-sm);
+}
+
+.testi__who {
+  font-size: var(--fs-xs);
+}
+
+@media (min-width: 1000px) {
+  .testi__grid {
+    grid-template-columns: 1.8fr 1fr;
+    gap: var(--space-8);
+  }
+}

@@ -1,0 +1,159 @@
+/* ---------- Resultado da conta: extrato com traços finos ---------- */
+.deal {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.deal__lines {
+  display: grid;
+  border-top: var(--hair) solid var(--line-strong);
+}
+
+.deal__lines > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-bottom: var(--hair) solid var(--line);
+}
+
+.deal--dark .deal__lines {
+  border-color: var(--line-dark);
+}
+
+.deal--dark .deal__lines > div {
+  border-color: var(--line-dark);
+}
+
+.deal__lines dt {
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.deal--dark .deal__lines dt {
+  color: var(--on-dark-muted);
+}
+
+.deal__lines dt small {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-meta);
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.deal__lines dd {
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Total: sem caixa colorida, só a linha forte e o número grande */
+.deal__result {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+}
+
+.deal__label {
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.deal--dark .deal__label {
+  color: var(--on-dark-muted);
+}
+
+.deal__value {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 1.6rem + 2.6vw, 4.25rem);
+  font-weight: var(--fw-headline);
+  letter-spacing: -0.045em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.deal__result.is-receive .deal__value {
+  color: var(--positive);
+}
+
+.deal--dark .deal__result.is-receive .deal__value {
+  color: #9cc4a8;
+}
+
+.deal__result.is-mixed .deal__value,
+.deal__result.is-pending .deal__value {
+  font-size: var(--fs-xl);
+}
+
+.deal__result.is-pending .deal__value {
+  color: var(--muted);
+}
+
+.deal--dark .deal__result.is-pending .deal__value {
+  color: var(--on-dark-muted);
+}
+
+.deal__note {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.deal--dark .deal__note {
+  color: var(--on-dark-muted);
+}
+
+.deal--compact .deal__value {
+  font-size: var(--fs-xl);
+}
+
+/* ---------- Financiamento ---------- */
+.fin {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.fin__terms {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fin__terms legend {
+  margin-bottom: var(--space-2);
+}
+
+.fin__result {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--on-dark);
+}
+
+.fin__result small {
+  color: var(--on-dark-muted);
+}
+
+.fin__result strong {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-headline);
+  letter-spacing: -0.03em;
+  color: var(--on-dark);
+}

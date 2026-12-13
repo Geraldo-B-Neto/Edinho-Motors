@@ -1,0 +1,129 @@
+/*
+ * ============================================================
+ *  TOKENS VISUAIS — Edinho Motors · "quiet luxury" automotivo
+ *  Paleta restrita: pedra, branco, carvão + um único acento (musgo).
+ *  Para trocar as fontes, ajuste também o <link> do Google Fonts
+ *  no index.html.
+ * ============================================================
+ */
+:root {
+  /* ---------- Base ---------- */
+  --stone: #f4f3ef; /* fundo da página: off-white pedra */
+  --stone-2: #ecebe6; /* faixas de respiro / painéis */
+  --white: #ffffff; /* superfícies */
+  --charcoal: #111111; /* texto principal, seções de destaque */
+  --charcoal-2: #18181b;
+  --graphite: #3f3f46; /* texto secundário forte */
+  --ash: #5f5f67; /* metadados (5,6:1 sobre a pedra) */
+  --fog: #a1a1aa; /* desabilitado / placeholders */
+
+  /* ---------- Acento único: verde-musgo (ações principais) ---------- */
+  --moss: #3b4a3f;
+  --moss-hover: #2e3a31;
+  --moss-tint: #e4e8e2;
+
+  /* ---------- Semânticos (dessaturados) ---------- */
+  --positive: #3b6b4f; /* "você recebe" */
+  --positive-soft: #e3ece6;
+  --warning: #9a7b3a;
+  --danger: #a33a2c;
+
+  /* ---------- Aliases usados pelos componentes ---------- */
+  --bg: var(--stone);
+  --surface: var(--white);
+  --surface-2: var(--white);
+  --cream: var(--stone-2);
+  --ink: var(--charcoal);
+  --ink-2: var(--charcoal-2);
+  --muted: var(--ash);
+  --primary: var(--charcoal);
+  --primary-ink: var(--white);
+  --primary-soft: var(--stone-2);
+  --accent: var(--moss);
+  --accent-ink: var(--white);
+  --accent-soft: var(--moss); /* botão de ação principal */
+  --accent-soft-hover: var(--moss-hover);
+  --on-dark: #fafaf9;
+  --on-dark-muted: rgba(250, 250, 249, 0.62);
+  --placeholder: #e7e6e1;
+
+  /* ---------- Linhas (1px, nunca sombras pesadas) ---------- */
+  --hair: 1px;
+  --line: rgba(17, 17, 17, 0.08);
+  --line-strong: rgba(17, 17, 17, 0.16);
+  --line-dark: rgba(250, 250, 249, 0.12);
+
+  /* ---------- Tipografia ---------- */
+  /* Plus Jakarta Sans: títulos e texto · Space Grotesk: metadados técnicos e números */
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-ui: 'Space Grotesk', ui-monospace, system-ui, sans-serif;
+  --font-headline: var(--font-display); /* números de destaque também em Jakarta */
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-headline: 500; /* títulos grandes: médio + tracking fechado = elegante */
+
+  --tracking-headline: -0.04em;
+  --tracking-title: -0.025em;
+  --tracking-meta: 0.08em; /* metadados em caixa alta */
+
+  --fs-meta: 0.6875rem; /* 11px — rótulos técnicos em caixa alta */
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1rem;
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --fs-xl: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+  --fs-2xl: clamp(2.2rem, 1.6rem + 2.4vw, 3.75rem);
+  --fs-3xl: clamp(3rem, 1.8rem + 5vw, 7rem);
+
+  --lh-headline: 0.98;
+  --lh-tight: 1.08;
+  --lh-snug: 1.3;
+  --lh-body: 1.65;
+
+  /* ---------- Espaços (respiro generoso) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3.5rem;
+  --space-8: 6rem;
+  --space-9: 9rem;
+  --section-y: clamp(5rem, 3rem + 7vw, 10rem);
+
+  /* ---------- Forma ---------- */
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+  --shadow: none;
+  --shadow-lg: 0 24px 48px -24px rgba(17, 17, 17, 0.18); /* só em sobreposições */
+
+  /* ---------- Layout ---------- */
+  --container: 1320px;
+  --gutter: 1.25rem;
+  --header-h: 72px;
+  --fit-h: calc(100svh - var(--header-h));
+
+  /* ---------- Movimento ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 200ms;
+  --dur-base: 500ms;
+  --dur-image: 1200ms; /* zoom suave das fotos */
+
+  --z-header: 90;
+  --z-drawer: 80;
+  --z-fab: 70;
+  --z-modal: 100;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 2.5rem;
+    --header-h: 84px;
+  }
+}

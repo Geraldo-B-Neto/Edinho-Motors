@@ -1,0 +1,110 @@
+.cta-x {
+  margin-top: calc(var(--section-y) / 2);
+  padding-block: var(--space-6) var(--space-8);
+  overflow: hidden;
+  background: var(--ink);
+}
+
+/* Faixa com os jargões do Edinho: texto fino entre traços */
+.cta-x__marquee {
+  margin-bottom: var(--space-8);
+  padding-block: var(--space-4);
+  border-block: var(--hair) solid var(--line-dark);
+  color: var(--on-dark-muted);
+}
+
+.cta-x__track {
+  display: flex;
+  width: max-content;
+  animation: cta-marquee 45s linear infinite;
+}
+
+.cta-x__group {
+  display: flex;
+}
+
+.cta-x__word {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding-right: 0.6em;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-weight: var(--fw-regular);
+  font-style: italic;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.cta-x__dot {
+  font-style: normal;
+  color: var(--on-dark-muted);
+}
+
+@keyframes cta-marquee {
+  to { translate: -50% 0; }
+}
+
+.cta-x__grid {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.cta-x__title {
+  max-width: 14ch;
+  font-size: clamp(2.6rem, 1.4rem + 4vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.cta-x__lead {
+  max-width: 46ch;
+  margin-top: var(--space-5);
+  color: var(--on-dark-muted);
+}
+
+.cta-x__benefits {
+  display: grid;
+  margin-top: var(--space-6);
+  border-top: var(--hair) solid var(--line-dark);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.cta-x__benefits > li {
+  padding-block: var(--space-3);
+  border-bottom: var(--hair) solid var(--line-dark);
+}
+
+.cta-x__benefits span {
+  margin-right: var(--space-2);
+  color: var(--on-dark-muted);
+}
+
+.cta-x__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.cta-x__media {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+}
+
+@media (min-width: 1024px) {
+  .cta-x__grid {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: end;
+    gap: var(--space-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-x__track {
+    animation: none;
+  }
+}

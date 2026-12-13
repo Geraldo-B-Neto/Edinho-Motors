@@ -1,0 +1,91 @@
+.calc__panel {
+  display: grid;
+  gap: var(--space-7);
+  padding: var(--space-7) var(--space-5);
+  border-radius: var(--radius-lg);
+}
+
+.calc__text {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.calc__title {
+  font-size: var(--fs-2xl);
+  line-height: 1;
+  letter-spacing: var(--tracking-headline);
+}
+
+.calc__lead {
+  max-width: 42ch;
+  color: var(--on-dark-muted);
+}
+
+.calc__form {
+  display: grid;
+  margin-top: var(--space-4);
+  border-top: var(--hair) solid var(--line-dark);
+}
+
+.calc__field {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  border-bottom: var(--hair) solid var(--line-dark);
+}
+
+.calc__select,
+.calc__field .input {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--on-dark);
+  font-size: var(--fs-md);
+  box-shadow: none !important;
+}
+
+.calc__select {
+  appearance: none;
+  padding-right: 1.4rem;
+  background:
+    linear-gradient(45deg, transparent 50%, var(--on-dark) 50%) calc(100% - 5px) 55% / 4px 4px no-repeat,
+    linear-gradient(135deg, var(--on-dark) 50%, transparent 50%) 100% 55% / 4px 4px no-repeat;
+  cursor: pointer;
+}
+
+.calc__select option {
+  color: var(--ink);
+}
+
+.calc__field .money > span {
+  left: 0;
+  color: var(--on-dark-muted);
+}
+
+.calc__field .money > .input {
+  padding-left: 2rem;
+  font-family: var(--font-ui);
+}
+
+.calc__ledger {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+}
+
+.calc__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (min-width: 1024px) {
+  .calc__panel {
+    grid-template-columns: 1fr 1.1fr;
+    gap: var(--space-8);
+    padding: var(--space-8) clamp(2.5rem, 5vw, 5rem);
+  }
+}
